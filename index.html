@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a1008" />
+  <title>La Molisana · Pica Autentike Italiane · Prishtinë</title>
+  <meta name="description" content="La Molisana — pica italiane, pizzetta, sanduiç dhe extra. Shije luksoze, çmim miqësor. Prishtinë." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f7f0e6;
+      --cream-2: #efe4d4;
+      --ink: #1c120b;
+      --ink-soft: #3a2a20;
+      --muted: #7a6554;
+      --red: #b4232c;
+      --red-deep: #8a1a22;
+      --green: #1f4a32;
+      --gold: #c4a35a;
+      --gold-soft: #e8d5a3;
+      --card: #fffdf8;
+      --shadow: 0 18px 40px rgba(28, 18, 11, 0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Outfit", system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: 0; background: none; }
+
+    /* Italian flag ribbon */
+    .flag-bar {
+      height: 6px;
+      background: linear-gradient(90deg, #009246 0 33.33%, #fff 33.33% 66.66%, #ce2b37 66.66%);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(26, 16, 8, 0.88);
+      color: var(--cream);
+      border-bottom: 1px solid rgba(196, 163, 90, 0.25);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      font-size: 1.05rem;
+      line-height: 1.1;
+    }
+    .logo span { display: block; font-size: 0.62rem; letter-spacing: 0.32em; color: var(--gold); font-weight: 500; }
+    .nav-links { display: none; gap: 22px; font-size: 0.9rem; font-weight: 500; }
+    .nav-links a { opacity: 0.85; }
+    .nav-links a:hover { opacity: 1; color: var(--gold-soft); }
+    .burger {
+      width: 42px; height: 42px;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+    }
+    .burger span, .burger span:before, .burger span:after {
+      display: block; width: 18px; height: 2px; background: var(--cream); position: relative;
+    }
+    .burger span:before, .burger span:after { content: ""; position: absolute; }
+    .burger span:before { top: -6px; }
+    .burger span:after { top: 6px; }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      padding: 8px 18px 18px;
+      gap: 6px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      padding: 12px 10px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      font-weight: 500;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: grid;
+      place-items: end start;
+      color: white;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(20,10,6,0.25) 0%, rgba(20,10,6,0.55) 45%, rgba(14,8,5,0.92) 100%),
+        url("https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 32px 22px 48px;
+      max-width: 640px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 14px;
+    }
+    .eyebrow:before {
+      content: "";
+      width: 28px; height: 1px; background: var(--gold);
+    }
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(3.1rem, 14vw, 5.4rem);
+      line-height: 0.88;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .hero p.lead {
+      margin-top: 16px;
+      font-size: 1.05rem;
+      font-weight: 300;
+      max-width: 34ch;
+      color: rgba(255,255,255,0.86);
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-primary { background: var(--red); color: white; box-shadow: 0 10px 24px rgba(180,35,44,0.35); }
+    .btn-ghost { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.22); }
+
+    /* Sections */
+    section { padding: 56px 20px; }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    .section-head { text-align: center; margin-bottom: 32px; }
+    .section-head h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2rem, 8vw, 3.2rem);
+      font-weight: 600;
+    }
+    .section-head p { color: var(--muted); margin-top: 8px; }
+
+    /* Story */
+    .story {
+      background: var(--ink);
+      color: var(--cream);
+      position: relative;
+    }
+    .story .wrap {
+      display: grid;
+      gap: 28px;
+    }
+    .story h2 { color: var(--gold-soft); }
+    .story p { color: rgba(247,240,230,0.82); font-size: 1.05rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .chip {
+      border: 1px solid rgba(196,163,90,0.35);
+      color: var(--gold-soft);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* Menu tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 22px;
+      position: sticky;
+      top: 62px;
+      z-index: 20;
+      background: linear-gradient(var(--cream) 70%, transparent);
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: 0 0 auto;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--cream-2);
+      color: var(--ink-soft);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .tab.active { background: var(--ink); color: var(--cream); }
+
+    .menu-group { display: none; }
+    .menu-group.active { display: block; animation: fadeUp 0.45s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .menu-list { display: grid; gap: 12px; }
+    .item {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px 16px 16px 18px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 14px;
+      border: 1px solid rgba(28,18,11,0.05);
+      position: relative;
+      overflow: hidden;
+    }
+    .item:before {
+      content: "";
+      position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      background: linear-gradient(180deg, var(--green), var(--gold), var(--red));
+      opacity: 0.85;
+    }
+    .item.featured {
+      background: linear-gradient(135deg, #fff8ea, #fff);
+      border-color: rgba(196,163,90,0.35);
+    }
+    .item h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.28rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .item .desc { grid-column: 1 / -1; color: var(--muted); font-size: 0.9rem; }
+    .price {
+      font-weight: 700;
+      color: var(--red-deep);
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+    .badge {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--ink);
+      padding: 2px 7px;
+      border-radius: 999px;
+      vertical-align: middle;
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+    }
+
+    /* Featured strip */
+    .featured-strip {
+      margin-top: 28px;
+      border-radius: 28px;
+      overflow: hidden;
+      display: grid;
+      background: var(--ink);
+      color: white;
+    }
+    .featured-strip img { height: 220px; width: 100%; object-fit: cover; }
+    .featured-copy { padding: 22px; }
+    .featured-copy small { color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.7rem; }
+    .featured-copy h3 { font-family: "Cormorant Garamond", serif; font-size: 2rem; margin: 6px 0 8px; }
+
+    /* Hours / contact */
+    .info-grid { display: grid; gap: 14px; }
+    .info-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .info-card h3 { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; margin-bottom: 8px; }
+    .hours { list-style: none; color: var(--ink-soft); }
+    .hours li { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed rgba(28,18,11,0.12); }
+    .hours li:last-child { border: 0; }
+
+    footer {
+      background: #120c08;
+      color: rgba(247,240,230,0.7);
+      padding: 36px 20px 90px;
+      text-align: center;
+    }
+    footer .brand {
+      font-family: "Cormorant Garamond", serif;
+      color: white;
+      font-size: 1.6rem;
+      letter-spacing: 0.14em;
+    }
+    footer p { margin-top: 8px; font-size: 0.9rem; }
+
+    /* Floating order bar */
+    .order-bar {
+      position: fixed;
+      left: 12px; right: 12px; bottom: 14px;
+      z-index: 40;
+      display: flex;
+      gap: 8px;
+    }
+    .order-bar a {
+      flex: 1;
+      text-align: center;
+      padding: 14px 10px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .order-wolt { background: var(--red); color: white; }
+    .order-menu { background: var(--ink); color: var(--cream); }
+
+    @media (min-width: 760px) {
+      .burger { display: none; }
+      .nav-links { display: flex; }
+      .hero-content { padding: 60px 40px 80px; }
+      .story .wrap { grid-template-columns: 1.1fr 0.9fr; align-items: center; }
+      .menu-list { grid-template-columns: 1fr 1fr; }
+      .featured-strip { grid-template-columns: 1.1fr 1fr; }
+      .featured-strip img { height: 100%; min-height: 280px; }
+      .info-grid { grid-template-columns: 1fr 1fr; }
+      .order-bar { display: none; }
+      section { padding: 80px 32px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="flag-bar"></div>
+  <header>
+    <div class="nav">
+      <a class="logo" href="#top">LA MOLISANA<span>PIZZERIA · PRISHTINË</span></a>
+      <nav class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#historia">Historia</a>
+        <a href="#orari">Orari</a>
+        <a href="https://wolt.com/en/xkx/pristina/restaurant/la-molisana" target="_blank" rel="noopener">Porosit</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#menu">Menu</a>
+      <a href="#historia">Historia</a>
+      <a href="#orari">Orari</a>
+      <a href="https://wolt.com/en/xkx/pristina/restaurant/la-molisana" target="_blank" rel="noopener">Porosit në Wolt</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="eyebrow">Dal Molise all'Italia · Prishtinë</div>
+        <h1>La<br>Molisana</h1>
+        <p class="lead">Pica autentike italiane, e pjekur me kujdes. Shije luksoze, çmim miqësor.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#menu">Shiko menunë</a>
+          <a class="btn btn-ghost" href="https://wolt.com/en/xkx/pristina/restaurant/la-molisana" target="_blank" rel="noopener">Porosit online</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="historia">
+      <div class="wrap">
+        <div>
+          <div class="eyebrow" style="color:var(--gold)">Rreth nesh</div>
+          <h2>Italia në çdo feta</h2>
+          <p>La Molisana sjell frymën e kuzhinës italiane në Prishtinë: sos domatesh i ngadalshëm, mozzarella e shkrirë, borzilok i freskët dhe vaj ulliri. Specialiteti ynë është pica — nga Marinara klasike deri te La Molisana dhe Shef.</p>
+          <div class="chips">
+            <span class="chip">Pica italiane</span>
+            <span class="chip">Pizzetta</span>
+            <span class="chip">Sanduiç</span>
+            <span class="chip">Burrata</span>
+          </div>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=80" alt="Pica e sapopjekur" style="border-radius:28px;height:320px;width:100%;object-fit:cover;" />
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Menu</h2>
+          <p>Zgjidh kategorinë. Çmimet janë në euro.</p>
+        </div>
+
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-tab="pizza">Pica</button>
+          <button class="tab" data-tab="pizzetta">Pizzetta</button>
+          <button class="tab" data-tab="sandwich">Sanduiç</button>
+          <button class="tab" data-tab="extra">Extra</button>
+        </div>
+
+        <div class="menu-group active" id="pizza">
+          <div class="menu-list">
+            <article class="item">
+              <h3>Marinara</h3><div class="price">€4.00</div>
+              <p class="desc">Sos domatesh, hudhër, borzilok, vaj ulliri</p>
+            </article>
+            <article class="item">
+              <h3>Margherita</h3><div class="price">€4.50</div>
+              <p class="desc">Sos domatesh, mozzarella, borzilok, vaj ulliri</p>
+            </article>
+            <article class="item">
+              <h3>Proshutë</h3><div class="price">€5.40</div>
+              <p class="desc">Sos domatesh, mozzarella, proshutë e thatë, borzilok, vaj ulliri</p>
+            </article>
+            <article class="item">
+              <h3>Vegjetariane</h3><div class="price">€5.40</div>
+              <p class="desc">Sos domatesh, mozzarella, qepë, speca, kërpudha, borzilok, vaj ulliri</p>
+            </article>
+            <article class="item">
+              <h3>Peperoni</h3><div class="price">€5.40</div>
+              <p class="desc">Sos domatesh, mozzarella, peperoni, borzilok, vaj ulliri</p>
+            </article>
+            <article class="item">
+              <h3>Tuna</h3><div class="price">€5.40</div>
+              <p class="desc">Sos domatesh, mozzarella, tuna, qepë, borzilok, vaj ulliri</p>
+            </article>
+            <article class="item">
+              <h3>Kërpudha</h3><div class="price">€5.40</div>
+              <p class="desc">Sos domatesh, mozzarella, kërpudha, borzilok, vaj ulliri</p>
+            </article>
+            <article class="item">
+              <h3>Regina</h3><div class="price">€5.40</div>
+              <p class="desc">Sos domatesh, mozzarella, domatini, gorgonzola, borzilok, vaj ulliri</p>
+            </article>
+            <article class="item">
+              <h3>Rukolla</h3><div class="price">€5.90</div>
+              <p class="desc">Sos domatesh, mozzarella, proshutë e thatë, domatina, rukolla, borzilok, vaj ulliri</p>
+            </article>
+            <article class="item">
+              <h3>4-Djathra</h3><div class="price">€5.90</div>
+              <p class="desc">Mozzarella, djath Sharri, gorgonzola, parmesan, borzilok, vaj ulliri</p>
+            </article>
+            <article class="item">
+              <h3>Pesto</h3><div class="price">€5.90</div>
+              <p class="desc">Pesto, mozzarella, djath Sharri, pulë e tymosur, borzilok, vaj ulliri</p>
+            </article>
+            <article class="item featured">
+              <h3>La Molisana <span class="badge">Speciale</span></h3><div class="price">€6.00</div>
+              <p class="desc">Sos domatesh, mozzarella, peperoni, proshutë e thatë, borzilok, vaj ulliri</p>
+            </article>
+            <article class="item featured">
+              <h3>Shef <span class="badge">Shefi</span></h3><div class="price">€6.00</div>
+              <p class="desc">Sos domatesh, mozzarella, spinaq, proshutë e thatë, borzilok, vaj ulliri</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-group" id="pizzetta">
+          <div class="menu-list">
+            <article class="item">
+              <h3>Bianca</h3><div class="price">€2.50</div>
+              <p class="desc">Mozzarella, djath Sharri, vaj hudhre, borzilok, oregano</p>
+            </article>
+            <article class="item">
+              <h3>Peperoni</h3><div class="price">€2.80</div>
+              <p class="desc">Mozzarella, peperoni, vaj hudhre, borzilok, oregano</p>
+            </article>
+            <article class="item">
+              <h3>Kërpudha</h3><div class="price">€2.80</div>
+              <p class="desc">Mozzarella, kërpudha të fërguara, vaj hudhre, borzilok, oregano</p>
+            </article>
+            <article class="item">
+              <h3>Bruschetta</h3><div class="price">€3.20</div>
+              <p class="desc">Domate të grira, qepë, ullinj, vaj hudhre, oregano</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-group" id="sandwich">
+          <div class="menu-list">
+            <article class="item">
+              <h3>Sandwich Proshutë</h3><div class="price">€3.30</div>
+              <p class="desc">Mozzarella, proshutë e thatë, sos shtëpie</p>
+            </article>
+            <article class="item">
+              <h3>Sandwich Pule</h3><div class="price">€3.70</div>
+              <p class="desc">Mozzarella, mish pule në prezle, domatini, sos shtëpie</p>
+            </article>
+            <article class="item featured">
+              <h3>Sandwich La Molisana <span class="badge">Shtëpia</span></h3><div class="price">€3.90</div>
+              <p class="desc">Mozzarella, proshutë e thatë, kërpudha, domatini, sos shtëpie</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-group" id="extra">
+          <div class="menu-list">
+            <article class="item">
+              <h3>Përbërës të ndryshëm</h3><div class="price">€1.00</div>
+              <p class="desc">Shto përbërësin tënd të preferuar</p>
+            </article>
+            <article class="item featured">
+              <h3>Burrata <span class="badge">Premium</span></h3><div class="price">€3.70</div>
+              <p class="desc">Burrata e freskët italiane</p>
+            </article>
+            <article class="item">
+              <h3>Sallatë Rukolla</h3><div class="price">€2.80</div>
+              <p class="desc">Rukolla, domatini, djath Sharri, vaj ulliri</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="featured-strip">
+          <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1200&q=80" alt="Pica Margherita" />
+          <div class="featured-copy">
+            <small>Specialiteti i shtëpisë</small>
+            <h3>La Molisana & Shef</h3>
+            <p>Dy picat që e tregojnë karakterin e restorantit: e pasur me peperoni e proshutë, ose me spinaq të freskët sipas shefit. Buon appetito.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="orari">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Na gjeni</h2>
+          <p>Hapur pothuajse çdo orë — pica e nxehtë kur ta dëshironi.</p>
+        </div>
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Orari</h3>
+            <ul class="hours">
+              <li><span>E hënë – E premte</span><strong>10:00 – 24:00</strong></li>
+              <li><span>E shtunë – E diel</span><strong>02:00 – 24:00</strong></li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>Adresa & porosia</h3>
+            <p style="color:var(--ink-soft);margin-bottom:14px;">Prishtinë · J3MV+62H<br>Luxury taste, friendly price.</p>
+            <a class="btn btn-primary" href="https://wolt.com/en/xkx/pristina/restaurant/la-molisana" target="_blank" rel="noopener">Porosit në Wolt</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand">LA MOLISANA</div>
+    <p>Pica italiane · Prishtinë<br>© 2026 · Buon Appetito</p>
+  </footer>
+
+  <div class="order-bar">
+    <a class="order-menu" href="#menu">Menu</a>
+    <a class="order-wolt" href="https://wolt.com/en/xkx/pristina/restaurant/la-molisana" target="_blank" rel="noopener">Porosit</a>
+  </div>
+
+  <script>
+    const burger = document.getElementById("burger");
+    const mobileMenu = document.getElementById("mobileMenu");
+    burger.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+    mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobileMenu.classList.remove("open")));
+
+    const tabs = document.querySelectorAll(".tab");
+    const groups = document.querySelectorAll(".menu-group");
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        groups.forEach(g => g.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.tab).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
